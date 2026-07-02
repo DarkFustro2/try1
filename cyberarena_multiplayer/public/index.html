@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberArena Online - Web Multiplayer</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b0f19; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; overflow: hidden; color: #fff; }
+        #lobby { background: rgba(20, 27, 45, 0.95); padding: 40px; border-radius: 16px; box-shadow: 0 0 30px rgba(0, 242, 254, 0.3); border: 1px solid #00f2fe; text-align: center; width: 350px; z-index: 10; }
+        h1 { margin-bottom: 24px; font-size: 28px; letter-spacing: 2px; color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); }
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #1f293d; background: #121824; color: #fff; box-sizing: border-box; font-size: 16px; }
+        input:focus { border-color: #00f2fe; outline: none; }
+        button { width: 100%; padding: 14px; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; border-radius: 8px; color: white; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 15px; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4); }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6); }
+        #game-container { display: none; width: 800px; height: 600px; border-radius: 12px; overflow: hidden; box-shadow: 0 0 40px rgba(0,0,0,0.8); border: 2px solid #1f293d; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div id="lobby">
+        <h1>CYBER ARENA</h1>
+        <input type="text" id="playerName" placeholder="Pilot Adı Girin">
+        <input type="text" id="roomCode" placeholder="Oda Kodu (Örn: X78Y)">
+        <button onclick="connectToGame()">Savaşa Katıl (2-5 Oyuncu)</button>
+    </div>
+    <div id="game-container"></div>
+    <script src="src/SceneMain.js"></script>
+    <script src="src/game.js"></script>
+    <script>
+        function connectToGame() {
+            const name = document.getElementById('playerName').value;
+            const room = document.getElementById('roomCode').value;
+            if(!name || !room) return alert("Lütfen isim ve oda kodu gir!");
+            document.getElementById('lobby').style.display = 'none';
+            document.getElementById('game-container').style.display = 'block';
+            window.gameData = { name: name, room: room };
+            window.startGameEngine();
+        }
+    </script>
+</body>
+</html>
